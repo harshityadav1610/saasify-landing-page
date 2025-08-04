@@ -39,22 +39,29 @@ export default function Features() {
         hidden: { opacity: 0, y: 40 },
       }}
     >
-      <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Features</h2>
+      <h2 className="text-3xl font-bold text-center mb-12 text-gray-900 dark:text-white">
+        Features
+      </h2>
       <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
         {features.map(({ icon, title, description }) => (
           <motion.div
             key={title}
-            className="bg-gray-50 rounded-lg p-8 shadow-sm flex flex-col items-center text-center"
+            className="bg-gray-50 dark:bg-gray-800 rounded-lg p-8 shadow-sm flex flex-col items-center text-center transition-colors"
             variants={{
               visible: { opacity: 1, y: 0 },
               hidden: { opacity: 0, y: 40 },
             }}
-            whileHover={{ scale: 1.05, boxShadow: '0 10px 20px rgba(79, 70, 229, 0.25)' }}
+            whileHover={{
+              scale: 1.05,
+              boxShadow: '0 10px 20px rgba(79, 70, 229, 0.25)',
+            }}
             transition={{ type: 'spring', stiffness: 300 }}
           >
             <div className="mb-4">{icon}</div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">{title}</h3>
-            <p className="text-gray-600">{description}</p>
+            <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+              {title}
+            </h3>
+            <p className="text-gray-600 dark:text-gray-300">{description}</p>
           </motion.div>
         ))}
       </div>
